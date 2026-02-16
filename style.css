@@ -1,0 +1,198 @@
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: -apple-system, "SF Pro Display", "SF Pro Text", "Helvetica Neue", Helvetica, Arial, sans-serif;
+  background: #f2f2f7;
+  color: #1c1c1e;
+  -webkit-font-smoothing: antialiased;
+  -webkit-text-size-adjust: 100%;
+  padding: env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left);
+}
+
+.container {
+  max-width: 420px;
+  margin: 0 auto;
+  padding: 20px 16px 40px;
+}
+
+h1 {
+  font-size: 28px;
+  font-weight: 700;
+  text-align: center;
+  margin-bottom: 20px;
+  letter-spacing: -0.5px;
+}
+
+/* Mode selector */
+.mode-selector {
+  background: #fff;
+  border-radius: 14px;
+  padding: 14px 16px;
+  margin-bottom: 16px;
+  box-shadow: 0 1px 3px rgba(0,0,0,0.06);
+}
+
+.mode-label {
+  display: block;
+  font-size: 13px;
+  font-weight: 600;
+  color: #8e8e93;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  margin-bottom: 10px;
+}
+
+.radio-group {
+  display: flex;
+  gap: 6px;
+}
+
+.radio-pill {
+  flex: 1;
+  text-align: center;
+  padding: 8px 4px;
+  border-radius: 10px;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  background: #f2f2f7;
+  color: #3a3a3c;
+  transition: all 0.2s ease;
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+.radio-pill input {
+  display: none;
+}
+
+.radio-pill:has(input:checked) {
+  background: #007aff;
+  color: #fff;
+}
+
+/* Cards */
+.card {
+  background: #fff;
+  border-radius: 14px;
+  padding: 16px;
+  margin-bottom: 12px;
+  box-shadow: 0 1px 3px rgba(0,0,0,0.06);
+  transition: all 0.3s ease;
+}
+
+.card.calculated {
+  box-shadow: 0 2px 12px rgba(0,122,255,0.15);
+  border: 2px solid #007aff;
+}
+
+.card-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 8px;
+}
+
+.card-title {
+  font-size: 17px;
+  font-weight: 600;
+}
+
+.card-fat .card-title { color: #ff9500; }
+.card-protein .card-title { color: #007aff; }
+.card-carbs .card-title { color: #34c759; }
+.card-calories .card-title { color: #8e8e93; }
+
+.card-badge {
+  font-size: 14px;
+  font-weight: 700;
+  padding: 2px 10px;
+  border-radius: 20px;
+  background: #f2f2f7;
+}
+
+.card-fat .card-badge { color: #ff9500; }
+.card-protein .card-badge { color: #007aff; }
+.card-carbs .card-badge { color: #34c759; }
+
+.card-values {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  margin-bottom: 12px;
+}
+
+.card-grams {
+  font-size: 32px;
+  font-weight: 700;
+  letter-spacing: -1px;
+}
+
+.card-cals {
+  font-size: 15px;
+  font-weight: 500;
+  color: #8e8e93;
+}
+
+/* Sliders */
+.slider-row {
+  padding-top: 4px;
+  transition: opacity 0.2s ease, max-height 0.3s ease;
+  max-height: 40px;
+  overflow: hidden;
+}
+
+.slider-row.hidden {
+  opacity: 0;
+  max-height: 0;
+  padding: 0;
+}
+
+.slider {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 100%;
+  height: 6px;
+  border-radius: 3px;
+  background: #e5e5ea;
+  outline: none;
+}
+
+.slider::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  background: #fff;
+  box-shadow: 0 1px 4px rgba(0,0,0,0.2), 0 0 1px rgba(0,0,0,0.1);
+  cursor: pointer;
+}
+
+.slider::-moz-range-thumb {
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  background: #fff;
+  box-shadow: 0 1px 4px rgba(0,0,0,0.2), 0 0 1px rgba(0,0,0,0.1);
+  cursor: pointer;
+  border: none;
+}
+
+/* Slider track fill colors */
+.slider-fat::-webkit-slider-runnable-track { background: linear-gradient(to right, #ff9500 0%, #ff9500 var(--pct, 0%), #e5e5ea var(--pct, 0%)); height: 6px; border-radius: 3px; }
+.slider-protein::-webkit-slider-runnable-track { background: linear-gradient(to right, #007aff 0%, #007aff var(--pct, 0%), #e5e5ea var(--pct, 0%)); height: 6px; border-radius: 3px; }
+.slider-carbs::-webkit-slider-runnable-track { background: linear-gradient(to right, #34c759 0%, #34c759 var(--pct, 0%), #e5e5ea var(--pct, 0%)); height: 6px; border-radius: 3px; }
+.slider-calories::-webkit-slider-runnable-track { background: linear-gradient(to right, #8e8e93 0%, #8e8e93 var(--pct, 0%), #e5e5ea var(--pct, 0%)); height: 6px; border-radius: 3px; }
+
+/* Calculated card label */
+.card.calculated .card-title::after {
+  content: " (calculated)";
+  font-size: 12px;
+  font-weight: 500;
+  color: #007aff;
+}

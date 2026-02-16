@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="default">
+  <meta name="apple-mobile-web-app-title" content="Macro Calc">
+  <meta name="theme-color" content="#ffffff">
+  <title>Macro Calc</title>
+  <link rel="stylesheet" href="style.css">
+  <link rel="manifest" href="manifest.json">
+  <link rel="apple-touch-icon" href="apple-touch-icon.png">
+</head>
+<body>
+  <div class="container">
+    <h1>Macro Calc</h1>
+
+    <div class="mode-selector">
+      <span class="mode-label">Calculate:</span>
+      <div class="radio-group">
+        <label class="radio-pill">
+          <input type="radio" name="calcMode" value="fat"> Fat
+        </label>
+        <label class="radio-pill">
+          <input type="radio" name="calcMode" value="protein"> Protein
+        </label>
+        <label class="radio-pill">
+          <input type="radio" name="calcMode" value="carbs"> Carbs
+        </label>
+        <label class="radio-pill">
+          <input type="radio" name="calcMode" value="calories" checked> Calories
+        </label>
+      </div>
+    </div>
+
+    <div class="card card-fat" id="card-fat">
+      <div class="card-header">
+        <span class="card-title">Fat</span>
+        <span class="card-badge" id="fat-pct">0%</span>
+      </div>
+      <div class="card-values">
+        <span class="card-grams" id="fat-grams">0g</span>
+        <span class="card-cals" id="fat-cals">0 kcal</span>
+      </div>
+      <div class="slider-row" id="fat-slider-row">
+        <input type="range" id="fat-slider" min="0" max="500" step="1" value="0" class="slider slider-fat">
+      </div>
+    </div>
+
+    <div class="card card-protein" id="card-protein">
+      <div class="card-header">
+        <span class="card-title">Protein</span>
+        <span class="card-badge" id="protein-pct">0%</span>
+      </div>
+      <div class="card-values">
+        <span class="card-grams" id="protein-grams">0g</span>
+        <span class="card-cals" id="protein-cals">0 kcal</span>
+      </div>
+      <div class="slider-row" id="protein-slider-row">
+        <input type="range" id="protein-slider" min="0" max="500" step="1" value="0" class="slider slider-protein">
+      </div>
+    </div>
+
+    <div class="card card-carbs" id="card-carbs">
+      <div class="card-header">
+        <span class="card-title">Carbs</span>
+        <span class="card-badge" id="carbs-pct">0%</span>
+      </div>
+      <div class="card-values">
+        <span class="card-grams" id="carbs-grams">0g</span>
+        <span class="card-cals" id="carbs-cals">0 kcal</span>
+      </div>
+      <div class="slider-row" id="carbs-slider-row">
+        <input type="range" id="carbs-slider" min="0" max="500" step="1" value="0" class="slider slider-carbs">
+      </div>
+    </div>
+
+    <div class="card card-calories" id="card-calories">
+      <div class="card-header">
+        <span class="card-title">Total Calories</span>
+      </div>
+      <div class="card-values">
+        <span class="card-grams" id="calories-value">0 kcal</span>
+      </div>
+      <div class="slider-row" id="calories-slider-row">
+        <input type="range" id="calories-slider" min="0" max="4000" step="1" value="0" class="slider slider-calories">
+      </div>
+    </div>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
