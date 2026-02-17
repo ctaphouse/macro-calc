@@ -59,14 +59,12 @@ function recalculate() {
   els.calories.card.classList.toggle('calculated', calIsCalc);
 
   if (calcMode === 'calories') {
-    // Calculate total calories from macros
     let total = 0;
     for (const macro of MACROS) {
       const g = Number(els[macro].slider.value);
       total += g * CAL_PER_GRAM[macro];
     }
 
-    // Update macro displays
     for (const macro of MACROS) {
       const g = Number(els[macro].slider.value);
       const cal = g * CAL_PER_GRAM[macro];
@@ -81,7 +79,6 @@ function recalculate() {
     els.calories.slider.value = Math.round(total);
     updateSliderTrack(els.calories.slider);
   } else {
-    // Calculate one macro from total calories and the other two
     const totalCal = Number(els.calories.slider.value);
     const otherMacros = MACROS.filter(m => m !== calcMode);
 
@@ -93,7 +90,6 @@ function recalculate() {
     const remainingCal = Math.max(0, totalCal - otherCals);
     const calculatedGrams = Math.round(remainingCal / CAL_PER_GRAM[calcMode]);
 
-    // Update all displays
     els[calcMode].slider.value = calculatedGrams;
 
     for (const macro of MACROS) {
@@ -111,7 +107,101 @@ function recalculate() {
   }
 }
 
-// Event listeners
+// --- +/- Button Hold-to-Repeat ---
+function adjustSlider(target, dir) {
+  const slider = target === 'calories' ? els.calories.slider : els[target].slider;
+  const min = Number(slider.min);
+  const max = Number(slider.max);
+  const newVal = Math.max(min, Math.min(max, Number(slider.value) + dir));
+  slider.value = newVal;
+  recalculate();
+}
+
+let holdTimer = null;
+let holdInterval = null;
+
+function startHold(target, dir) {
+  stopHold();
+  adjustSlider(target, dir);
+
+  // After 400ms delay, start repeating at 100ms, accelerating to 30ms
+  let repeatDelay = 100;
+  holdTimer = setTimeout(function repeat() {
+    adjustSlider(target, dir);
+    repeatDelay = Math.max(30, repeatDelay - 5);
+    holdInterval = setTimeout(repeat, repeatDelay);
+  }, 400);
+}
+
+function stopHold() {
+  clearTimeout(holdTimer);
+  clearTimeout(holdInterval);
+  holdTimer = null;
+  holdInterval = null;
+}
+
+document.querySelectorAll('.adj-btn').forEach(btn => {
+  const target = btn.dataset.target;
+  const dir = Number(btn.dataset.dir);
+
+  // Pointer events for unified mouse + touch
+  btn.addEventListener('pointerdown', e => {
+    e.preventDefault();
+    startHold(target, dir);
+  });
+  btn.addEventListener('pointerup', stopHold);
+  btn.addEventListener('pointerleave', stopHold);
+  btn.addEventListener('pointercancel', stopHold);
+
+  // Prevent context menu on long press
+  btn.addEventListener('contextmenu', e => e.preventDefault());
+});
+
+// --- Tappable Direct Entry ---
+document.querySelectorAll('.tappable').forEach(el => {
+  el.addEventListener('click', () => {
+    const target = el.dataset.target;
+    if (target === calcMode) return; // can't edit calculated value
+
+    const slider = target === 'calories' ? els.calories.slider : els[target].slider;
+    const currentVal = Number(slider.value);
+    const max = Number(slider.max);
+    const suffix = target === 'calories' ? ' kcal' : 'g';
+
+    const input = document.createElement('input');
+    input.type = 'number';
+    input.className = 'inline-input';
+    input.value = currentVal;
+    input.min = 0;
+    input.max = max;
+    input.inputMode = 'numeric';
+    input.pattern = '[0-9]*';
+
+    el.style.display = 'none';
+    el.parentNode.insertBefore(input, el);
+    input.focus();
+    input.select();
+
+    function commit() {
+      const val = Math.max(0, Math.min(max, Math.round(Number(input.value) || 0)));
+      slider.value = val;
+      el.style.display = '';
+      input.remove();
+      recalculate();
+    }
+
+    input.addEventListener('blur', commit);
+    input.addEventListener('keydown', e => {
+      if (e.key === 'Enter') input.blur();
+      if (e.key === 'Escape') {
+        input.value = currentVal;
+        input.blur();
+      }
+    });
+  });
+});
+
+// --- Slider & Mode Listeners ---
 document.querySelectorAll('input[name="calcMode"]').forEach(radio => {
   radio.addEventListener('change', recalculate);
 });

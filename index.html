@@ -40,11 +40,13 @@
         <span class="card-badge" id="fat-pct">0%</span>
       </div>
       <div class="card-values">
-        <span class="card-grams" id="fat-grams">0g</span>
+        <span class="card-grams tappable" id="fat-grams" data-target="fat">0g</span>
         <span class="card-cals" id="fat-cals">0 kcal</span>
       </div>
       <div class="slider-row" id="fat-slider-row">
+        <button class="adj-btn adj-minus" data-target="fat" data-dir="-1">&minus;</button>
         <input type="range" id="fat-slider" min="0" max="500" step="1" value="0" class="slider slider-fat">
+        <button class="adj-btn adj-plus" data-target="fat" data-dir="1">&plus;</button>
       </div>
     </div>
 
@@ -54,11 +56,13 @@
         <span class="card-badge" id="protein-pct">0%</span>
       </div>
       <div class="card-values">
-        <span class="card-grams" id="protein-grams">0g</span>
+        <span class="card-grams tappable" id="protein-grams" data-target="protein">0g</span>
         <span class="card-cals" id="protein-cals">0 kcal</span>
       </div>
       <div class="slider-row" id="protein-slider-row">
+        <button class="adj-btn adj-minus" data-target="protein" data-dir="-1">&minus;</button>
         <input type="range" id="protein-slider" min="0" max="500" step="1" value="0" class="slider slider-protein">
+        <button class="adj-btn adj-plus" data-target="protein" data-dir="1">&plus;</button>
       </div>
     </div>
 
@@ -68,11 +72,13 @@
         <span class="card-badge" id="carbs-pct">0%</span>
       </div>
       <div class="card-values">
-        <span class="card-grams" id="carbs-grams">0g</span>
+        <span class="card-grams tappable" id="carbs-grams" data-target="carbs">0g</span>
         <span class="card-cals" id="carbs-cals">0 kcal</span>
       </div>
       <div class="slider-row" id="carbs-slider-row">
+        <button class="adj-btn adj-minus" data-target="carbs" data-dir="-1">&minus;</button>
         <input type="range" id="carbs-slider" min="0" max="500" step="1" value="0" class="slider slider-carbs">
+        <button class="adj-btn adj-plus" data-target="carbs" data-dir="1">&plus;</button>
       </div>
     </div>
 
@@ -81,10 +87,12 @@
         <span class="card-title">Total Calories</span>
       </div>
       <div class="card-values">
-        <span class="card-grams" id="calories-value">0 kcal</span>
+        <span class="card-grams tappable" id="calories-value" data-target="calories">0 kcal</span>
       </div>
       <div class="slider-row" id="calories-slider-row">
+        <button class="adj-btn adj-minus" data-target="calories" data-dir="-1">&minus;</button>
         <input type="range" id="calories-slider" min="0" max="4000" step="1" value="0" class="slider slider-calories">
+        <button class="adj-btn adj-plus" data-target="calories" data-dir="1">&plus;</button>
       </div>
     </div>
   </div>
